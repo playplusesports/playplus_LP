@@ -27,7 +27,7 @@ export const SERVICE_PILLARS: readonly ServicePillar[] = [
     title: "Webサイト制作・集客",
     lead: "お店や会社のサイトを、月額で制作・更新します。",
     description:
-      "店舗や中小企業のWebサイトを、月額5,000円から制作・更新しています。Googleマップでの表示対策（MEO）や検索対策も、同じ窓口でご相談いただけます。",
+      "店舗や中小企業のWebサイトを、月額9,680円（税込）から制作・更新しています。Googleマップでの表示対策（MEO）や検索対策も、同じ窓口でご相談いただけます。",
     offerings: [
       "サイト制作（1ページ〜複数ページ）",
       "月額の更新・保守",
@@ -36,7 +36,7 @@ export const SERVICE_PILLARS: readonly ServicePillar[] = [
       "名刺のQRから開く営業担当者の紹介ページ（ひと名刺）",
     ],
     proofs: ["CAFE MANO様 Googleマップ・検索での集客支援", "鍼灸マッサージ院モーヴ様 公式サイト制作"],
-    priceLabel: "個人 月額 ¥5,000〜 / 法人 月額 ¥16,000〜（税別）",
+    priceLabel: "月額 ¥9,680〜 / 買い切り ¥286,000〜（税込）",
     detailLinks: [
       { label: "Web制作・保守の料金", href: "/services/web" },
       { label: "SEO / MEO / LLMO 対策", href: "/services/meo" },

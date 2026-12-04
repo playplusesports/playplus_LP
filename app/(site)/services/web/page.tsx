@@ -9,12 +9,12 @@ import { SectionHeading } from "@/components/site/section-heading"
 import { CONTACT_CHANNELS } from "@/lib/site/company-profile"
 import { HITO_MEISHI_URL } from "@/lib/site/service-pillars"
 import { WEB_FAQS } from "@/lib/site/faqs"
-import { WEB_CORPORATE_PLAN_POINTS, WEB_CORPORATE_PLANS, WEB_MONTHLY_PLANS, WEB_ONE_TIME_PLAN, WEB_OPTIONS } from "@/lib/site/pricing"
+import { WEB_CORPORATE_PLAN_POINTS, WEB_CORPORATE_PLANS, WEB_INCLUDED_FEATURES, WEB_ONE_TIME_PLAN, WEB_OPTIONS, WEB_PERSONAL_OWNED_PLANS, WEB_SUBSCRIPTION_PLANS } from "@/lib/site/pricing"
 
 export const metadata: Metadata = {
-  title: "Webサイト制作・保守運用 月額5,000円〜",
+  title: "Webサイト制作・保守運用 月額9,680円〜",
   description:
-    "プレイプラスのWebサイト制作・保守運用。初期費用0円・月額5,000円から、制作・更新・集客までLINEでまるごとお任せいただけます。買い切りプラン・法人向けオーダーメイドにも対応。",
+    "プレイプラスのWebサイト制作・保守運用。初期費用0円・月額9,680円（税込）から、制作・更新までLINEでまるごとお任せいただけます。個人・法人の買い切りプランにも対応。",
   alternates: { canonical: "/services/web" },
 }
 
@@ -26,16 +26,30 @@ const WEB_FEATURES: readonly { title: string; description: string }[] = [
   { title: "スマホ・タブレット対応", description: "どの端末でも見やすいレスポンシブデザインで仕上げます。" },
   { title: "問い合わせ＋LINE導線", description: "フォームに加えてLINEへの導線も用意し、連絡の取りこぼしを防ぎます。" },
   { title: "更新はLINEで依頼", description: "お知らせやブログの更新は、内容をLINEで送るだけで対応します。" },
-  { title: "SNS投稿文の作成", description: "InstagramやXに載せる投稿文を、プランに応じて毎月お渡しします。" },
-  { title: "毎月のアクセスレポート", description: "訪問者数や検索からの流入を、わかりやすくまとめてお届けします。" },
+  { title: "SNS・Googleマップ連携", description: "InstagramなどのSNSやGoogleマップをサイトにつなげ、見つけてもらいやすくします。" },
+  { title: "SEO内部対策・アクセス解析", description: "検索に強い作りで公開し、アクセス解析も設置します。" },
 ]
 
 const WEB_FLOW: readonly { title: string; description: string }[] = [
   { title: "無料相談（30分）", description: "お店の雰囲気や載せたい情報を伺います。Zoom・対面どちらでも。" },
   { title: "サイト制作（3〜5日）", description: "デザイン案をLINEでご確認いただきながら制作します。" },
-  { title: "公開・契約開始", description: "公開後に月額プランがスタート。初回修正は1回まで無料です。" },
-  { title: "毎月のサポート", description: "更新代行・投稿文・月次レポートをお届けします。" },
+  { title: "公開・契約開始", description: "公開後にサブスクプラン、または買い切りの保守がスタートします。" },
+  { title: "毎月のサポート", description: "更新代行（月1回まで）とLINE・メールでのご相談に対応します。" },
 ]
+
+// サブスクは個人・法人の両方のタブに出す
+function SubscriptionPlans() {
+  return (
+    <>
+      <h3 className="mb-5 text-lg font-bold">サブスクプラン（月額）</h3>
+      <div className="grid gap-5 md:grid-cols-3">
+        {WEB_SUBSCRIPTION_PLANS.map((plan) => (
+          <PlanCard key={plan.name} plan={plan} />
+        ))}
+      </div>
+    </>
+  )
+}
 
 export default function WebServicePage() {
   return (
@@ -116,7 +130,7 @@ export default function WebServicePage() {
         <div className="site-container">
           <SectionHeading
             title="料金プラン"
-            lead="個人・個人事業主の方は月額プランか買い切り、法人のお客様は一括・分割・月額の3つからお選びいただけます。"
+            lead="月額のサブスクプランと、サイトをお客様のものにする買い切り（一括・分割）からお選びいただけます。"
           />
 
           <AudienceTabs
@@ -126,21 +140,21 @@ export default function WebServicePage() {
                 label: "個人・個人事業主の方",
                 content: (
                   <>
-                    <h3 className="mb-5 text-lg font-bold">月額プラン</h3>
-                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                      {WEB_MONTHLY_PLANS.map((plan) => (
-                        <PlanCard key={plan.name} plan={plan} />
-                      ))}
-                    </div>
+                    <SubscriptionPlans />
 
-                    <div className="mt-16 max-w-xl">
+                    <div className="mt-16">
                       <h3 className="mb-5 text-lg font-bold">買い切り</h3>
-                      <PlanCard plan={WEB_ONE_TIME_PLAN} />
+                      <div className="grid gap-5 md:grid-cols-3">
+                        {WEB_PERSONAL_OWNED_PLANS.map((plan) => (
+                          <PlanCard key={plan.name} plan={plan} />
+                        ))}
+                        <PlanCard plan={WEB_ONE_TIME_PLAN} />
+                      </div>
                     </div>
 
                     <div id="options" className="mt-16">
                       <h3 className="mb-2 text-lg font-bold">オプション</h3>
-                      <p className="mb-5 text-sm text-fg-dim">月額プラン・買い切りのどちらにも追加できます。</p>
+                      <p className="mb-5 text-sm text-fg-dim">サブスク・買い切りのどちらにも追加できます。</p>
                       <ul className="border-t border-line">
                         {WEB_OPTIONS.map((option) => (
                           <li key={option.name} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[1fr_auto] sm:gap-6">
@@ -161,8 +175,8 @@ export default function WebServicePage() {
                 label: "法人のお客様",
                 content: (
                   <div>
-                    <h3 className="mb-5 text-lg font-bold">法人プラン</h3>
-                    <div className="grid gap-5 md:grid-cols-3">
+                    <h3 className="mb-5 text-lg font-bold">買い切り（法人）</h3>
+                    <div className="grid gap-5 md:grid-cols-2">
                       {WEB_CORPORATE_PLANS.map((plan) => (
                         <PlanCard key={plan.name} plan={plan} />
                       ))}
@@ -172,6 +186,9 @@ export default function WebServicePage() {
                         <li key={point}>{point}</li>
                       ))}
                     </ul>
+                    <div className="mt-16">
+                      <SubscriptionPlans />
+                    </div>
                     <div className="mt-10">
                       <p className="leading-relaxed text-fg-dim">
                         コーポレートサイト、採用サイト、予約やECの付いたサイトなど、ページ数や機能が決まっていない段階でもご相談いただけます。
@@ -191,9 +208,24 @@ export default function WebServicePage() {
             ]}
           />
 
+          <div className="mt-16 rounded-2xl border border-line bg-surface-1 p-6 md:p-10">
+            <h3 className="text-lg font-bold">全プラン共通で含まれるもの</h3>
+            <p className="mt-2 text-sm text-fg-dim">買い切りは保守期間中に含まれます（スターターパックを除く）。</p>
+            <ul className="mt-6 grid gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {WEB_INCLUDED_FEATURES.map((feature) => (
+                <li key={feature} className="flex gap-2.5 text-sm leading-snug">
+                  <span className="font-display font-bold text-signal" aria-hidden="true">
+                    +
+                  </span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div className="mt-8 space-y-1 text-xs leading-relaxed text-fg-dim">
-            <p>※ 個人・個人事業主向けの価格は税込、法人プランの価格は税別です。</p>
-            <p>※ 独自ドメイン・サーバー費用はプラン料金に含まれています。</p>
+            <p>※ 価格は税込です。税別の金額は各プランに記載しています。</p>
+            <p>※ 独自ドメイン・サーバー費用は、サブスクの契約中と買い切りの保守期間中はプラン料金に含まれています。</p>
             <p>※ 内容によってはお見積りとなる場合があります。</p>
           </div>
         </div>
