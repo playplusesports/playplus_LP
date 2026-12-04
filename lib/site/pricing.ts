@@ -48,12 +48,12 @@ export const WEB_PERSONAL_OWNED_PLANS: readonly Plan[] = [
 
 export const WEB_ONE_TIME_PLAN: Plan = {
   name: "スターターパック（買い切り）",
-  price: "¥29,800",
-  unit: "（一括）",
+  price: "¥55,000",
+  unit: "（一括・税込）",
   initialFee: "縛りなし・一括払い",
   contract: "保守・更新は含まれません。ファイルの管理はお客様側となります",
   features: [
-    "5ページ以内の静的サイト",
+    "1ページのサイト",
     "お問い合わせフォーム",
     "Googleマップ埋め込み",
     "修正1回無料（追加修正 1回 ¥5,000）",
