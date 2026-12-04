@@ -5,6 +5,18 @@ import type { WorkItem } from './works'
 export const CODE_MANAGED_WORKS: WorkItem[] = [
   // お客様の案件（店名・個人名の掲載はご本人の了承済み）
   {
+    id: 'inclusive-event-flyer',
+    title: '交流イベントのA4告知チラシ制作',
+    category: 'デザイン',
+    description:
+      '大阪市内で開かれる、違いを越えて人と人がつながることを目指す交流イベントのA4告知チラシを制作しました。開催日時・会場・当日のプログラム・会場への道順を1枚にまとめ、写真は過去の開催の様子から選んで配置しています。',
+    period: '2026/12',
+    location: '大阪府大阪市',
+    scale: 'A4チラシ 1種',
+    tags: ['チラシ', 'イベント告知', '印刷物'],
+    managedInCode: true,
+  },
+  {
     id: 'cafe-meo-llmo',
     title: 'CAFE MANO様 Googleマップ・検索での集客支援',
     category: 'MEO・LLMO対策',
