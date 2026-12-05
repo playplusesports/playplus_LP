@@ -1,14 +1,9 @@
-// 2026-10 のリニューアルで廃止したページの転送先。広告や外部リンクからの流入を落とさないため恒久転送にする
-const RETIRED_PAGE_REDIRECTS = [
-  { source: '/lp', destination: '/' },
-  { source: '/lp/web', destination: '/services/web' },
-  { source: '/lp/services/web', destination: '/services/web' },
-  { source: '/lp/services/meo', destination: '/services/meo' },
-  { source: '/lp/works', destination: '/works' },
-  { source: '/lp/contact', destination: '/contact' },
-  { source: '/lp/:path*', destination: '/' },
-  { source: '/corporate', destination: '/about' },
-  { source: '/classic', destination: '/' },
+// 2026-12-05 から playplus.jp は営業サイト（web-sales）が受け持つ。この旧公式HPは非公開にし、
+// 営業サイト・ひと名刺の問い合わせ受付（/api/contact）と管理画面だけを playplus-lp.vercel.app で動かす。
+const PUBLIC_SITE_URL = 'https://playplus.jp/'
+const CLOSED_SITE_REDIRECTS = [
+  { source: '/', destination: PUBLIC_SITE_URL },
+  { source: '/:path((?!api/|admin|_next/|favicon).*)', destination: PUBLIC_SITE_URL },
 ]
 
 /** @type {import('next').NextConfig} */
@@ -19,8 +14,11 @@ const nextConfig = {
   images: {
     remotePatterns: [],
   },
+  async headers() {
+    return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] }]
+  },
   async redirects() {
-    return RETIRED_PAGE_REDIRECTS.map((redirect) => ({ ...redirect, permanent: true }))
+    return CLOSED_SITE_REDIRECTS.map((redirect) => ({ ...redirect, permanent: false }))
   },
 }
 
